@@ -2494,7 +2494,7 @@ static void CG_AddSantaHat(const refEntity_t* head, const clientInfo_t* ci, cons
     float k;
     int i;
 
-    if (!cgs.media.santaHatModel || !ci->headModel || (cent->currentState.powerups & (1 << PW_INVIS))) {
+    if (!cg_santaHats.integer || !cgs.media.santaHatModel || !ci->headModel || (cent->currentState.powerups & (1 << PW_INVIS))) {
         return;
     }
     if (ci->santaHat > 0) {
