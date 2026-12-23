@@ -2185,6 +2185,12 @@ void CL_Configstrings_f(void) {
     }
 }
 
+const char* CL_ServerInfo(void) {
+    int ofs = cl.gameState.stringOffsets[CS_SERVERINFO];
+
+    return clc.state >= CA_PRIMED && ofs ? cl.gameState.stringData + ofs : NULL;
+}
+
 void CL_Clientinfo_f(void) {
     Com_Printf("--------- Client Information ---------\n");
     Com_Printf("state: %i\n", clc.state);
