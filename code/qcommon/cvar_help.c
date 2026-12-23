@@ -934,7 +934,7 @@ static const cvarHelp_t cvarHelp[] = {
     {"cl_lanForcePackets", "sends a packet every frame on the local network"},
     {"cl_renderer", "renderer library to load"},
     {"rconPassword", "password for remote console commands"},
-    {"rconAddress", "server rcon commands are sent to; empty for the one you are on"},
+    {"rconAddress", "server rcon commands are sent to when you are not on one"},
     {"activeAction", "command run once you enter the game"},
     {"timedemo", "plays demos as fast as possible and prints the frame rate"},
     {"cl_timedemoLog", "file timedemo writes its frame times to"},
