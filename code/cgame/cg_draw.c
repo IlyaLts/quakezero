@@ -3157,6 +3157,7 @@ static qboolean CG_DrawScoreboard(void) {
 		}
 
 		if (firstTime) {
+			cg.focusedScore = -1;
 			CG_SetScoreSelection(menu);
 			firstTime = qfalse;
 		}
