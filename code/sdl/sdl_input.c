@@ -100,6 +100,12 @@ static int IN_PositionKey(SDL_Scancode scancode) {
     }
 }
 
+static qboolean IN_SwappedConsoleKey(SDL_Scancode scancode, int key) {
+    const char* binding = Key_GetBinding('`');
+
+    return (qboolean)(scancode == SDL_SCANCODE_NONUSBACKSLASH && key == '`' && binding && !Q_stricmp(binding, "toggleconsole"));
+}
+
 static keyNum_t IN_TranslateSDLToQ3Key(const SDL_KeyboardEvent* keysym, qboolean down) {
     keyNum_t key = 0;
     keyNum_t kpDigit = 0;
@@ -342,7 +348,7 @@ static keyNum_t IN_TranslateSDLToQ3Key(const SDL_KeyboardEvent* keysym, qboolean
         }
     }
 
-    if (keysym->scancode == SDL_SCANCODE_GRAVE) {
+    if (keysym->scancode == SDL_SCANCODE_GRAVE || IN_SwappedConsoleKey(keysym->scancode, key)) {
         key = K_CONSOLE;
     }
 
