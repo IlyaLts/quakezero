@@ -28,6 +28,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 #include "../../ui/menudef.h"
 
+#define ITEM_DEFAULT_TEXT_SCALE 0.55f
+#define CHAT_STANDARD_SCALE 0.22f
+
 #define MAX_MENUNAME 64
 #define MAX_ITEMTEXT 128
 #define MAX_ITEMACTION 256

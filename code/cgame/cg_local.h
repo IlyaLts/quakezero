@@ -2279,7 +2279,6 @@ void CG_AddChat(const char *text, int teamOnly, int extraTime);
 void CG_QueueSaveNotice(const char* text);
 void CG_RunSaveNotices(void);
 void CG_AddChatFrom(const char *text, int teamOnly, int extraTime, int sender);
-#define CHAT_STANDARD_SCALE 0.22f
 void CG_DrawChat(float x, float y, float w, float h, float scale);
 void CG_InitColorWheel(void);
 

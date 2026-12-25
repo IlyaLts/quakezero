@@ -27,6 +27,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #include "../qcommon/crosshair_code.h"
 
 extern displayContextDef_t cgDC;
+extern menuDef_t Menus[];
 menuDef_t* menuScoreboard = NULL;
 menuDef_t* menuEndScoreboard = NULL;
 menuDef_t* menuJoinGame = NULL;
@@ -58,7 +59,26 @@ static void CG_JoinMenuTeamChoice(menuDef_t* menu) {
     menu->itemCount = kept;
 }
 
+static float specChatScale = CHAT_STANDARD_SCALE;
+
+static float CG_LargestChatScale(void) {
+    float scale = CHAT_STANDARD_SCALE;
+    int i, j;
+
+    for (i = 0; i < Menu_Count(); i++) {
+        for (j = 0; j < Menus[i].itemCount; j++) {
+            const itemDef_t* item = Menus[i].items[j];
+
+            if (item->window.ownerDraw == CG_AREA_NEW_CHAT) {
+                scale = MAX(scale, item->textscale);
+            }
+        }
+    }
+    return scale;
+}
+
 void CG_CacheMenus(void) {
+    specChatScale = CG_LargestChatScale();
     CG_SetEndScoreboardMenu();
     menuStats = Menus_FindByName("stats_menu");
     menuJoinGame = Menus_FindByName("joingame_menu");
@@ -102,7 +122,7 @@ void CG_DrawSpectatorHud(void) {
     Menu_Paint(menuSpecBlueBottom, qtrue);
 
     if (!cg.scoreBoardShowing) {
-        CG_DrawChat(5, 287, 634, 120, CHAT_STANDARD_SCALE);
+        CG_DrawChat(5, 287, 634, 120, specChatScale);
     }
 }
 

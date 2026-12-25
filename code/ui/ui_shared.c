@@ -4228,7 +4228,7 @@ void Item_Init(itemDef_t* item) {
     }
 
     memset(item, 0, sizeof(itemDef_t));
-    item->textscale = 0.55f;
+    item->textscale = ITEM_DEFAULT_TEXT_SCALE;
     Window_Init(&item->window);
 }
 
@@ -4763,6 +4763,9 @@ qboolean ItemParse_ownerdraw(itemDef_t* item, int handle) {
         return qfalse;
     }
     item->type = ITEM_TYPE_OWNERDRAW;
+    if (item->window.ownerDraw == CG_AREA_NEW_CHAT && item->textscale == ITEM_DEFAULT_TEXT_SCALE) {
+        item->textscale = CHAT_STANDARD_SCALE;
+    }
     return qtrue;
 }
 
