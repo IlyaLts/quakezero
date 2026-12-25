@@ -1646,7 +1646,7 @@ void CG_EntityEvent(centity_t* cent, vec3_t position) {
             DEBUGNAME("EV_OBITUARY");
             CG_StreamerFrag(es);
             if (es->otherEntityNum2 == cg.snap->ps.clientNum && es->otherEntityNum != es->otherEntityNum2) {
-                CG_DamagePlumKill();
+                CG_DamagePlumKill(es->otherEntityNum);
             }
             CG_Obituary(es);
             break;
