@@ -1,4 +1,0 @@
-version = 4.0.1
-kind = hotfix
-name = 4.0.0 Hotfix
-minimum = 4.0.1

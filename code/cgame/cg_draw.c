@@ -4345,7 +4345,7 @@ static void CG_DrawVersion(void) {
 		return;
 	}
 	trap_Cvar_VariableStringBuffer("qz_build", build, sizeof(build));
-	s = build[0] ? va("quakezero %s (%s)", version, build) : va("quakezero %s", version);
+	s = build[0] ? va("quakezero %s (%s)", PRODUCT_VERSION_SHOWN, build) : va("quakezero %s", PRODUCT_VERSION_SHOWN);
 	CG_SetWidescreen(WIDESCREEN_LEFT);
 	CG_DrawText(2.0f, 478.0f, 2, 0.16f, faint, s, 0, 0, 0);
 	CG_SetWidescreen(WIDESCREEN_STRETCH);
