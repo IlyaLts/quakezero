@@ -2267,7 +2267,7 @@ static void CG_RegisterGraphics(void) {
 
         trap_RealTime(&now);
         cgs.media.santaHatModel = 0;
-        if (now.tm_mon == 11 && now.tm_mday >= 20 && now.tm_mday <= 28) {
+        if (now.tm_mon == 11 && now.tm_mday >= 20 && now.tm_mday <= 25) {
             cgs.media.santaHatModel = trap_R_RegisterModel("models/qz/gorro/gorro.md3");
         }
     }
