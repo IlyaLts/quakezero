@@ -86,9 +86,13 @@ def sign_zip(source, target, bundle, skip):
 def read_list(path):
     with open(path, encoding='utf-8', newline='') as f:
         lines = f.read().split('\n')
-    if lines.pop() != '' or not all(len(l.split(' ')) == 3 for l in lines):
+    if lines.pop() != '':
         sys.exit('files.txt has an unexpected format')
-    return [l.split(' ') for l in lines]
+    header = [l for l in lines if l.startswith('#')]
+    files = [l.split(' ') for l in lines[len(header):]]
+    if lines[:len(header)] != header or not all(len(l) == 3 for l in files):
+        sys.exit('files.txt has an unexpected format')
+    return header, files
 
 
 def apply(kind, files, bundle_path, output, skip=()):
@@ -96,8 +100,8 @@ def apply(kind, files, bundle_path, output, skip=()):
         bundle = {i.filename: z.read(i) for i in z.infolist()}
     os.makedirs(output, exist_ok=True)
     changed = {}
-    lines = []
-    for name, size, digest in read_list(os.path.join(files, 'files.txt')):
+    lines, listed = read_list(os.path.join(files, 'files.txt'))
+    for name, size, digest in listed:
         if WINDOWS[kind].match(name):
             source = os.path.join(files, name)
             target = os.path.join(output, name)
