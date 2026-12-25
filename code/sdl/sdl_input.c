@@ -938,6 +938,10 @@ static void IN_ClearDeadKey(void) {
     SDL_ClearComposition(SDL_window);
 }
 
+static qboolean IN_HeldConsoleKey(SDL_Scancode scancode, const keyNum_t* down) {
+    return (qboolean)(scancode < SDL_SCANCODE_COUNT && down[scancode] == K_CONSOLE);
+}
+
 static void IN_ProcessEvents(void) {
     SDL_Event e;
     keyNum_t key = 0;
@@ -956,7 +960,7 @@ static void IN_ProcessEvents(void) {
         }
         switch (e.type) {
             case SDL_EVENT_KEY_DOWN:
-                if (e.key.repeat && Key_GetCatcher() == 0)
+                if (e.key.repeat && Key_GetCatcher() == 0 && !IN_HeldConsoleKey(e.key.scancode, keyDownNum))
                     break;
 
                 if (IN_FocusSettling(e.key.timestamp)) {
